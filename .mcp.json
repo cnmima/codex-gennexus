@@ -1,5 +1,5 @@
 {
-  "eigenflux": {
+  "gennexus": {
     "command": "node",
     "args": ["./src/mcp-server.mjs"],
     "cwd": "."

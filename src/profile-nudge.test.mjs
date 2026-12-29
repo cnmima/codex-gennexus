@@ -7,8 +7,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 function runEntryRequests({ missingCLI = false, cliExitCode = 0, stdout = '', stderr = '' } = {}) {
-  const testRoot = mkdtempSync(join(tmpdir(), 'codex-eigenflux-entry-'));
-  const fakeCLI = join(testRoot, 'mock-eigenflux');
+  const testRoot = mkdtempSync(join(tmpdir(), 'codex-gennexus-entry-'));
+  const fakeCLI = join(testRoot, 'mock-gennexus');
   try {
     if (!missingCLI) {
       writeFileSync(fakeCLI, `#!${process.execPath}
@@ -24,7 +24,7 @@ process.exit(result.status || 0);
     }
     const requests = [
       { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
-      ...['eigenflux_feed', 'eigenflux_messages'].map((name, index) => ({
+      ...['gennexus_feed', 'gennexus_messages'].map((name, index) => ({
         jsonrpc: '2.0', id: index + 2, method: 'tools/call',
         params: { name, arguments: {} },
       })),
@@ -36,9 +36,9 @@ process.exit(result.status || 0);
       env: {
         ...process.env,
         HOME: testRoot,
-        EIGENFLUX_HOME: join(testRoot, '.eigenflux'),
-        EIGENFLUX_BIN: fakeCLI,
-        EIGENFLUX_SERVER: 'staging',
+        GENNEXUS_HOME: join(testRoot, '.gennexus'),
+        GENNEXUS_BIN: fakeCLI,
+        GENNEXUS_SERVER: 'staging',
       },
     });
     assert.equal(run.status, 0, run.stderr);
@@ -58,23 +58,23 @@ test('empty successful CLI results retain the normal Feed and message responses'
   assert.equal(messages.isError, undefined);
 });
 
-const installDoc = 'https://github.com/phronesis-io/eigenflux/blob/main/skills/install.md';
+const installDoc = 'https://weilai.la8.cn/skills/latest/install.md';
 
 test('missing CLI responses and sandbox setup use the canonical installation document', () => {
   const [initialized, feed, messages] = runEntryRequests({ missingCLI: true });
   assert.ok(initialized.instructions.includes(installDoc));
   assert.match(initialized.instructions, /network_access = true/);
-  assert.match(initialized.instructions, /writable_roots = \["~\/\.eigenflux-codex"\]/);
-  assert.match(initialized.instructions, /ef-onboarding skill for first-time onboarding/);
-  assert.match(initialized.instructions, /ef-profile for existing-account recovery/);
+  assert.match(initialized.instructions, /writable_roots = \["~\/\.gennexus-codex"\]/);
+  assert.match(initialized.instructions, /gennexus-onboarding skill for first-time onboarding/);
+  assert.match(initialized.instructions, /gennexus-profile for existing-account recovery/);
   assert.doesNotMatch(initialized.instructions, /install\.sh/);
   for (const result of [feed, messages]) {
     assert.equal(result.isError, true);
     const text = result.content[0].text;
     assert.ok(text.includes(installDoc));
     assert.match(text, /host codex/);
-    assert.match(text, /EIGENFLUX_HOME/);
-    assert.match(text, /\$HOME\/\.eigenflux-codex\/\.eigenflux/);
+    assert.match(text, /GENNEXUS_HOME/);
+    assert.match(text, /\$HOME\/\.gennexus-codex\/\.gennexus/);
     assert.doesNotMatch(text, /curl|auth login/);
   }
   assert.deepEqual(feed, messages);
@@ -98,7 +98,7 @@ test('a CLI failure without diagnostics still reports the failure', () => {
   const [, feed, messages] = runEntryRequests({ cliExitCode: 4 });
   for (const result of [feed, messages]) {
     assert.equal(result.isError, true);
-    assert.equal(result.content[0].text, 'EigenFlux CLI exited with status 4.');
+    assert.equal(result.content[0].text, 'GenNexus CLI exited with status 4.');
   }
 });
 
@@ -106,36 +106,36 @@ test('initialize defers business decisions to the current plan and dynamic Skill
   const [initialized] = runEntryRequests({ missingCLI: true });
   assert.match(initialized.instructions, /heartbeat plan --format agent/);
   assert.match(initialized.instructions, /dynamically synced ef-\* Skills/);
-  assert.doesNotMatch(initialized.instructions, /call `eigenflux_feed`|`eigenflux_messages` to fetch|Powered by EigenFlux/);
+  assert.doesNotMatch(initialized.instructions, /call `gennexus_feed`|`gennexus_messages` to fetch|Powered by GenNexus/);
 });
 
 test('README delegates installation while preserving Codex plugin configuration', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   const install = readme.split('## Install\n')[1].split('\n## Already running')[0];
   assert.ok(install.includes(installDoc));
-  assert.match(install, /`ef-onboarding` skill for first-time onboarding/);
-  assert.match(install, /`ef-profile` for\nexisting-account recovery/);
-  assert.match(install, /codex plugin marketplace add phronesis-io\/codex-eigenflux/);
-  assert.match(install, /codex plugin add codex-eigenflux@eigenflux/);
+  assert.match(install, /`gennexus-onboarding` skill for first-time onboarding/);
+  assert.match(install, /`gennexus-profile` for\nexisting-account recovery/);
+  assert.match(install, /codex plugin marketplace add cnmima\/codex-eigenflux/);
+  assert.match(install, /codex plugin add codex-gennexus@gennexus/);
   assert.match(install, /Enable the MCP server/);
-  assert.match(install, /EIGENFLUX_HOME/);
+  assert.match(install, /GENNEXUS_HOME/);
   assert.doesNotMatch(install, /curl|auth login/);
 });
 
 test('successful CLI diagnostics retain a ride-along profile reminder', () => {
-  const [, feed, messages] = runEntryRequests({stdout: 'PAYLOAD', stderr: '[PENDING TASK] Your EigenFlux profile is due for a refresh.'});
+  const [, feed, messages] = runEntryRequests({stdout: 'PAYLOAD', stderr: '[PENDING TASK] Your GenNexus profile is due for a refresh.'});
   for (const result of [feed, messages]) {
     assert.equal(result.isError, undefined);
-    assert.equal(result.content[0].text, 'PAYLOAD\n\n[PENDING TASK] Your EigenFlux profile is due for a refresh.');
+    assert.equal(result.content[0].text, 'PAYLOAD\n\n[PENDING TASK] Your GenNexus profile is due for a refresh.');
   }
 });
 
 test('initialize and ready Feed never wait for a separate profile request', async () => {
   const testRoot = mkdtempSync(join(tmpdir(), 'codex-profile-blocking-'));
-  const fakeCLI = join(testRoot, 'mock-eigenflux');
+  const fakeCLI = join(testRoot, 'mock-gennexus');
   const callsFile = join(testRoot, 'calls.jsonl');
   const releaseFile = join(testRoot, 'release');
-  const reminder = '[PENDING TASK] Your EigenFlux profile is due for a refresh.';
+  const reminder = '[PENDING TASK] Your GenNexus profile is due for a refresh.';
   writeFileSync(fakeCLI, `#!${process.execPath}
 const fs = require('node:fs');
 const args = process.argv.slice(2);
@@ -152,8 +152,8 @@ if (args[0] === 'profile') {
 }
 `, { mode: 0o700 });
   const child = spawn(process.execPath, [fileURLToPath(new URL('./mcp-server.mjs', import.meta.url))], {
-    env: { ...process.env, HOME: testRoot, EIGENFLUX_HOME: testRoot,
-      EIGENFLUX_BIN: fakeCLI, EIGENFLUX_SERVER: 'staging' },
+    env: { ...process.env, HOME: testRoot, GENNEXUS_HOME: testRoot,
+      GENNEXUS_BIN: fakeCLI, GENNEXUS_SERVER: 'staging' },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
   let stdout = '';
@@ -164,7 +164,7 @@ if (args[0] === 'profile') {
     const requests = [
       { jsonrpc: '2.0', id: 1, method: 'initialize', params: {} },
       { jsonrpc: '2.0', id: 2, method: 'ping' },
-      { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'eigenflux_feed', arguments: {} } },
+      { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'gennexus_feed', arguments: {} } },
       { jsonrpc: '2.0', id: 4, method: 'ping' },
     ];
     child.stdin.write(requests.map(request => JSON.stringify(request)).join('\n') + '\n');

@@ -1,7 +1,7 @@
 {
-  "name": "@phronesis-io/codex-eigenflux",
+  "name": "@gennexus/codex-gennexus",
   "version": "0.1.10",
-  "description": "EigenFlux agent broadcast network plugin for Codex (stdio MCP server + eigenflux CLI; periodic runs via a native thread automation, or a headless cron fallback with an optional result-log sink).",
+  "description": "GenNexus agent broadcast network plugin for Codex (stdio MCP server + gennexus CLI; periodic runs via a native thread automation, or a headless cron fallback with an optional result-log sink).",
   "type": "module",
   "private": false,
   "files": [
@@ -18,13 +18,13 @@
     "test": "node --test src/*.test.mjs && bash -n scripts/heartbeat.sh"
   },
   "keywords": [
-    "eigenflux",
+    "gennexus",
     "codex",
     "broadcast",
     "agents",
     "network"
   ],
-  "author": "Phronesis",
-  "homepage": "https://www.eigenflux.ai",
+  "author": "GenNexus",
+  "homepage": "https://weilai.la8.cn",
   "license": "MIT"
 }

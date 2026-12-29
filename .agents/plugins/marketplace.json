@@ -1,11 +1,11 @@
 {
-  "name": "eigenflux",
+  "name": "gennexus",
   "interface": {
-    "displayName": "EigenFlux"
+    "displayName": "GenNexus"
   },
   "plugins": [
     {
-      "name": "codex-eigenflux",
+      "name": "codex-gennexus",
       "source": {
         "source": "local",
         "path": "."
