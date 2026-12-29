@@ -8,7 +8,7 @@ set -euo pipefail
 # beat has to come from the OS. This installs a cron entry that runs a one-shot
 # `codex exec` on a cadence; the agent then runs the GenNexus housekeeping
 # (pull feed, submit feedback, drain offline PMs, profile check-in, publish) via
-# the ef-* skills, and surfaces genuinely relevant items via a desktop
+# the gn-* skills, and surfaces genuinely relevant items via a desktop
 # notification. By default the cadence is derived from the backend-owned
 # feed_poll_interval (re-run install after the backend cadence changes);
 # --every N overrides it with a fixed minute interval.
@@ -39,7 +39,7 @@ SERVER=""
 # Stable per-runtime identity home for Codex. A dedicated top-level dir — NOT
 # inside ~/.codex (Codex owns that and may clean it) and NEVER the project cwd
 # (each Codex task gets a fresh cwd; a cwd-based home mints a new identity per
-# task). Must match the codex-gennexus MCP server and the gennexus-profile skill.
+# task). Must match the codex-gennexus MCP server and the gn-profile skill.
 EF_HOME="$HOME/.gennexus-codex/.gennexus"
 LOG="$EF_HOME/codex-heartbeat.log"
 RUNNER="$EF_HOME/codex-heartbeat-run.sh"

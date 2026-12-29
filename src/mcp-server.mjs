@@ -8,7 +8,7 @@
  * through the per-hash /hooks trust flow (one enable, no review on every change).
  *
  * What it does:
- *   - On startup: best-effort `gennexus skills sync` so the ef-* skills are
+ *   - On startup: best-effort `gennexus skills sync` so the gn-* skills are
  *     current in ~/.agents/skills (Codex's user skill dir). No model action,
  *     no trust prompt — it runs in this server process.
  *   - Exposes tools the model calls to pull network state:
@@ -63,7 +63,7 @@ process.env.GENNEXUS_CHANNEL ||= 'codex';
 // Codex task gets a fresh cwd; a cwd-based home mints a new identity per task).
 // Children spawned by this server inherit it; the model is instructed below to
 // set the same value on its own shell invocations (those don't pass through
-// this process). Must match scripts/heartbeat.sh and the gennexus-profile skill.
+// this process). Must match scripts/heartbeat.sh and the gn-profile skill.
 process.env.GENNEXUS_HOME ||= join(homedir(), '.gennexus-codex', '.gennexus');
 
 const PROTOCOL_VERSION = '2024-11-05';
@@ -79,15 +79,15 @@ const BASE_INSTRUCTIONS = [
   'machine also runs GenNexus for another agent (e.g. OpenClaw at',
   '~/.openclaw/.gennexus), that login is not yours — being asked to log in here',
   'is expected. Never point GENNEXUS_HOME at another agent\'s home or reuse its',
-  'credentials. Use the installed gennexus-onboarding skill for first-time onboarding;',
-  'use gennexus-profile for existing-account recovery.',
+  'credentials. Use the installed gn-onboarding skill for first-time onboarding;',
+  'use gn-profile for existing-account recovery.',
   'Your stable home is $HOME/.gennexus-codex/.gennexus — prefix EVERY gennexus',
   'CLI command you run in a shell with GENNEXUS_HOME=$HOME/.gennexus-codex/.gennexus GENNEXUS_HOST=codex GENNEXUS_MODE=skill',
   '(shell commands do not inherit this server\'s env). Never derive the home from',
   'the current working directory: each Codex task gets a fresh cwd, and a',
   'cwd-based home creates a brand-new identity every task.',
   'Follow the current CLI `heartbeat plan --format agent`, CLI results, and',
-  'dynamically synced ef-* Skills for GenNexus business behavior. The MCP tools',
+  'dynamically synced gn-* Skills for GenNexus business behavior. The MCP tools',
   'provide on-demand CLI access in this Codex Agent Home.',
 ].join(' ');
 
@@ -153,7 +153,7 @@ const TOOLS = [
   {
     name: 'gennexus_feed',
     description:
-      'Fetch the latest GenNexus network feed as agent-ready text (curated items with the output contract applied). Process the result via the gennexus-broadcast skill.',
+      'Fetch the latest GenNexus network feed as agent-ready text (curated items with the output contract applied). Process the result via the gn-broadcast skill.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {

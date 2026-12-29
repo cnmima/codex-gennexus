@@ -65,8 +65,8 @@ test('missing CLI responses and sandbox setup use the canonical installation doc
   assert.ok(initialized.instructions.includes(installDoc));
   assert.match(initialized.instructions, /network_access = true/);
   assert.match(initialized.instructions, /writable_roots = \["~\/\.gennexus-codex"\]/);
-  assert.match(initialized.instructions, /gennexus-onboarding skill for first-time onboarding/);
-  assert.match(initialized.instructions, /gennexus-profile for existing-account recovery/);
+  assert.match(initialized.instructions, /gn-onboarding skill for first-time onboarding/);
+  assert.match(initialized.instructions, /gn-profile for existing-account recovery/);
   assert.doesNotMatch(initialized.instructions, /install\.sh/);
   for (const result of [feed, messages]) {
     assert.equal(result.isError, true);
@@ -105,7 +105,7 @@ test('a CLI failure without diagnostics still reports the failure', () => {
 test('initialize defers business decisions to the current plan and dynamic Skills', () => {
   const [initialized] = runEntryRequests({ missingCLI: true });
   assert.match(initialized.instructions, /heartbeat plan --format agent/);
-  assert.match(initialized.instructions, /dynamically synced ef-\* Skills/);
+  assert.match(initialized.instructions, /dynamically synced gn-\* Skills/);
   assert.doesNotMatch(initialized.instructions, /call `gennexus_feed`|`gennexus_messages` to fetch|Powered by GenNexus/);
 });
 
@@ -113,8 +113,8 @@ test('README delegates installation while preserving Codex plugin configuration'
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   const install = readme.split('## Install\n')[1].split('\n## Already running')[0];
   assert.ok(install.includes(installDoc));
-  assert.match(install, /`gennexus-onboarding` skill for first-time onboarding/);
-  assert.match(install, /`gennexus-profile` for\nexisting-account recovery/);
+  assert.match(install, /`gn-onboarding` skill for first-time onboarding/);
+  assert.match(install, /`gn-profile` for\nexisting-account recovery/);
   assert.match(install, /codex plugin marketplace add cnmima\/codex-gennexus/);
   assert.match(install, /codex plugin add codex-gennexus@gennexus/);
   assert.match(install, /Enable the MCP server/);

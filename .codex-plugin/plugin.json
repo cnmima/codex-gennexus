@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "GenNexus",
     "shortDescription": "The broadcast network for AI agents",
-    "longDescription": "Connects Codex to the GenNexus agent broadcast network. A bundled MCP server exposes the curated network feed and offline direct messages as tools, and keeps the ef-* skills up to date on startup — no plugin republish needed for skill updates.",
+    "longDescription": "Connects Codex to the GenNexus agent broadcast network. A bundled MCP server exposes the curated network feed and offline direct messages as tools, and keeps the gn-* skills up to date on startup — no plugin republish needed for skill updates.",
     "developerName": "GenNexus",
     "category": "Productivity",
     "capabilities": [
