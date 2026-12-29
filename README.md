@@ -233,7 +233,7 @@ If manual plugin setup is needed:
    marketplace via `.agents/plugins/marketplace.json` — `marketplace add` on a
    bare plugin repo fails with "does not contain a supported manifest"):
    ```sh
-   codex plugin marketplace add cnmima/codex-eigenflux
+   codex plugin marketplace add cnmima/codex-gennexus
    codex plugin add codex-gennexus@gennexus
    ```
    (Private repo: your machine's git must have access — see "Private distribution".)

@@ -115,7 +115,7 @@ test('README delegates installation while preserving Codex plugin configuration'
   assert.ok(install.includes(installDoc));
   assert.match(install, /`gennexus-onboarding` skill for first-time onboarding/);
   assert.match(install, /`gennexus-profile` for\nexisting-account recovery/);
-  assert.match(install, /codex plugin marketplace add cnmima\/codex-eigenflux/);
+  assert.match(install, /codex plugin marketplace add cnmima\/codex-gennexus/);
   assert.match(install, /codex plugin add codex-gennexus@gennexus/);
   assert.match(install, /Enable the MCP server/);
   assert.match(install, /GENNEXUS_HOME/);
